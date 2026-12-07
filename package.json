@@ -14,10 +14,10 @@
     "lint": "eslint . --ext .js,.mjs,.ts --fix"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.9",
-    "astro": "^6.4.3",
-    "dayjs": "^1.11.10",
-    "sass": "^1.75.0",
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.14",
+    "dayjs": "^1.11.23",
+    "sass": "^1.108.2",
     "typescript": "^6.0.3"
   }
 }
