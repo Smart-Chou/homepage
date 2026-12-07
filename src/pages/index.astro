@@ -1,60 +1,52 @@
 ---
 // 主页面
-import "../style/style.scss";
-
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Loading from "../components/Loading.astro";
 import Background from "../components/Background.astro";
 import Description from "../components/Description.astro";
-import SocialLinks from "../components/SocialLinks.astro";
-import SiteLinks from "../components/SiteLinks.astro";
 import Hitokoto from "../components/Hitokoto.astro";
 import Footer from "../components/Footer.astro";
+import SocialLinks from "../components/react/SocialLinks";
+import SiteLinks from "../components/react/SiteLinks";
+import ToastBridge from "../components/react/ToastBridge";
+import socialLinks from "../assets/socialLinks.json";
+import siteLinks from "../assets/siteLinks.json";
 
 const introTitle = import.meta.env.PUBLIC_DESC_INTRO_TITLE || '🙋 关于我';
+const siteName = import.meta.env.PUBLIC_SITE_NAME || '無名の主页';
 const introText =
   import.meta.env.PUBLIC_DESC_INTRO_TEXT ||
   '嗨！我是一名热爱技术与生活的全栈开发者，专注于 Web 开发和用户体验设计。这个站点是我在互联网世界的一个小小角落，记录着我的思考、学习和创作。我喜欢探索新技术、阅读、旅行，也享受在开源社区中贡献自己的力量。欢迎常来逛逛，也期待和你交流！';
 ---
 
 <BaseLayout>
+  <!-- sonner：接管 window.showToast（水合前由下方内联兜底） -->
+  <ToastBridge client:idle />
+
   <!-- 全局状态 & Toast 初始化（内联同步执行，保证最早可用） -->
   <script is:inline>
     // 全局状态
-    var STORAGE_KEY = "homepage-data";
-    function loadPersistent() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
-      catch { return {}; }
-    }
     window.__STATE__ = {
       imgLoadStatus: false,
-      innerWidth: window.innerWidth,
       backgroundShow: false,
-    };
-    window.saveState = function (key, value) {
-      window.__STATE__[key] = value;
-      var data = loadPersistent();
-      data[key] = value;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     };
     window.notify = function (eventName, detail) {
       window.dispatchEvent(new CustomEvent(eventName, { detail: detail }));
     };
-    window.setInnerWidth = function (value) {
-      window.__STATE__.innerWidth = value;
-      if (value >= 720) {
-        window.__STATE__.mobileOpenState = false;
-        window.__STATE__.mobileFuncState = false;
-      }
-    };
 
-    // Toast 消息
+    // Toast 消息（React 水合后由 ToastBridge 切换到 sonner）
     window.showToast = function (msg, duration) {
-      if (typeof msg === "object") { msg = msg.message || ""; duration = duration || msg.duration || 3000; }
+      var text = msg;
+      if (typeof msg === "object") {
+        text = msg.message || "";
+        duration = duration || msg.duration;
+      }
       duration = duration || 3000;
       var toast = document.createElement("div");
       toast.className = "toast-message";
-      toast.innerHTML = msg;
+      toast.innerHTML = text;
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
       toast.style.cssText = "position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:10px 24px;background:rgba(0,0,0,0.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:25px;color:#efefef;font-size:14px;font-family:'HarmonyOS_Regular',sans-serif;z-index:99999;white-space:nowrap;pointer-events:none;animation:toast-in 0.3s ease-out;";
       document.body.appendChild(toast);
       setTimeout(function () {
@@ -76,6 +68,7 @@ const introText =
 
   <!-- 主界面 -->
   <main id="main">
+    <h1 class="sr-only">{siteName}</h1>
     <div class="container" id="main-container">
       <section class="all" id="main-all">
         <!-- 滑动容器 -->
@@ -84,9 +77,9 @@ const introText =
             <!-- 左栏：主面板 -->
             <div class="main-panel" id="main-panel">
               <Description />
-              <SocialLinks />
+              <SocialLinks links={socialLinks} client:idle />
               <Hitokoto />
-              <SiteLinks />
+              <SiteLinks links={siteLinks} client:idle />
             </div>
 
             <!-- 右栏：自我介绍 -->
@@ -94,7 +87,7 @@ const introText =
               <div class="intro-content">
                 <h3 class="intro-title">{introTitle}</h3>
                 <p class="intro-text">{introText}</p>
-                <button class="intro-back-btn" id="intro-back-btn">
+                <button class="intro-back-btn" id="intro-back-btn" type="button">
                   <span class="intro-back-arrow">←</span>
                   <span>返回</span>
                 </button>
@@ -338,6 +331,7 @@ const introText =
 
 <script>
   import cursorInit from "../scripts/cursor.js";
+  import pkg from "../../package.json";
 
   const main = document.getElementById("main");
   const mainContainer = document.getElementById("main-container");
@@ -348,14 +342,8 @@ const introText =
   function initPage() {
     if (main) main.classList.add("visible");
 
-    // 自定义鼠标
+    // 自定义鼠标（触屏 / 减少动态效果时自动跳过）
     cursorInit();
-
-    // 右键屏蔽
-    document.oncontextmenu = () => {
-      window.showToast("为了浏览体验，本站禁用右键");
-      return false;
-    };
 
     // 中键点击切换壁纸展示
     window.addEventListener("mousedown", (event) => {
@@ -373,7 +361,7 @@ const introText =
     const styleTitle2 = "font-size:12px;color: rgb(244,167,89);";
     const styleContent = "color: rgb(30,152,255);";
     console.info(
-      `%c無名の主页 %c\n _____ __  __  _______     ____     __\n|_   _|  \\/  |/ ____\\ \\   / /\\ \\   / /\n  | | | \\  / | (___  \\ \\_/ /  \\ \\_/ /\n  | | | |\\/| |\\___ \\  \\   /    \\   /\n _| |_| |  | |____) |  | |      | |\n|_____|_|  |_|_____/   |_|      |_| %c\n\n版本: 4.1.4`,
+      `%c無名の主页 %c\n _____ __  __  _______     ____     __\n|_   _|  \\/  |/ ____\\ \\   / /\\ \\   / /\n  | | | \\  / | (___  \\ \\_/ /  \\ \\_/ /\n  | | | |\\/| |\\___ \\  \\   /    \\   /\n _| |_| |  | |____) |  | |      | |\n|_____|_|  |_|_____/   |_|      |_| %c\n\n版本: ${pkg.version}`,
       styleTitle1, styleTitle2, styleContent
     );
 

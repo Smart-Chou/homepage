@@ -1,13 +1,19 @@
 ---
 // 全局布局
+import "../style/style.scss";
+import "../styles/global.css";
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="Access-Control-Allow-Origin" content="*" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <!-- 第三方资源预连接 -->
+    <link rel="preconnect" href="https://s1.hdslb.com" crossorigin />
+    <link rel="dns-prefetch" href="https://v1.hitokoto.cn" />
     <link rel="icon" href={import.meta.env.PUBLIC_SITE_LOGO || "/images/icon/favicon.ico"} />
     <link rel="apple-touch-icon" href={import.meta.env.PUBLIC_SITE_APPLE_LOGO || "/images/icon/apple-touch-icon.png"} />
     <link rel="bookmark" href={import.meta.env.PUBLIC_SITE_APPLE_LOGO || "/images/icon/apple-touch-icon.png"} />
@@ -38,7 +44,3 @@
     </noscript>
   </body>
 </html>
-
-<style is:global>
-  /* 全局样式由 style.scss 处理 */
-</style>

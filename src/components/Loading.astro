@@ -2,14 +2,14 @@
 // Loading 组件 - 加载动画
 ---
 
-<div id="loading" class="loading-container">
-  <div class="loading-spinner">
+<div id="loading" class="loading-container" role="status" aria-live="polite" aria-label="页面加载中">
+  <div class="loading-spinner" aria-hidden="true">
     <div class="spinner-ring"></div>
     <div class="spinner-ring"></div>
     <div class="spinner-ring"></div>
   </div>
   <div class="loading-text">加载中...</div>
-  <div class="loading-progress">
+  <div class="loading-progress" aria-hidden="true">
     <div id="loading-bar" class="loading-bar"></div>
   </div>
 </div>

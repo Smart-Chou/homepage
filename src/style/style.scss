@@ -9,172 +9,197 @@ GitHub：https://github.com/imsyy/home
 
 @use "./global.scss" as *;
 
-/* 全局样式 */
+/*
+ * 旧站样式统一放进 legacy 层（见 styles/global.css 顶部的层级声明）。
+ * 这样 Tailwind / shadcn 的 utility 类才能覆盖这里的全局重置，
+ * 而 Astro 组件的 scoped <style> 仍然保持最高优先级。
+ */
+@layer legacy {
+  /* 全局样式 */
 
-html {
-  font-size: 125%; /* 1rem = 20px, 全局放大 */
-}
-
-html,
-body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  background-color: #333;
-  overflow: hidden;
-  font-family: "HarmonyOS_Regular", sans-serif;
-}
-
-*,
-a,
-p {
-  margin: 0;
-  padding: 0;
-  user-select: none;
-  text-decoration: none;
-  color: #fff;
-  box-sizing: border-box;
-
-  &:hover {
-    transition: 0.3s;
+  html {
+    font-size: 125%; /* 1rem = 20px, 全局放大 */
   }
-}
 
-// 链接悬停效果
-a:hover {
-  color: rgb(57, 159, 255);
-  text-decoration: underline;
-}
-
-// 字体文件
-@font-face {
-  font-family: "Pacifico-Regular";
-  font-display: swap;
-  src: url("/font/Pacifico-Regular-all.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "UnidreamLED";
-  font-display: swap;
-  src: url("/font/UnidreamLED.ttf") format("truetype");
-}
-
-// Astro 挂载点
-#app {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-// 卡片样式
-.cards {
-  border-radius: 6px;
-  background-color: #00000040;
-  backdrop-filter: blur(10px);
-  transform: scale(1);
-  transition:
-    backdrop-filter 0.3s,
-    transform 0.3s;
-  &:hover {
-    transform: scale(1.01);
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #333;
+    overflow: hidden;
+    font-family: "HarmonyOS_Regular", sans-serif;
   }
-  &:active {
-    transform: scale(0.98);
+
+  *,
+  a,
+  p {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    color: #fff;
+    box-sizing: border-box;
+
+    &:hover {
+      transition: 0.3s;
+    }
   }
-}
 
-// 文字超出
-.text-hidden {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-// Transition 动画
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.3s ease-in-out;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-
-// keyframes 动画
-@keyframes fade {
-  from {
-    opacity: 0;
+  // 允许复制正文内容
+  p,
+  .intro-text,
+  .hitokoto-content {
+    user-select: text;
   }
-  to {
-    opacity: 1;
-  }
-}
 
-@keyframes fade-blur-in {
-  from {
-    filter: blur(20px) brightness(0.3);
-    transform: scale(1.6);
+  // 链接悬停效果
+  a:hover {
+    color: rgb(57, 159, 255);
+    text-decoration: underline;
   }
-  to {
-    filter: blur(0) brightness(1);
+
+  // 字体文件
+  @font-face {
+    font-family: "Pacifico-Regular";
+    font-display: swap;
+    src: url("/font/Pacifico-Regular-all.ttf") format("truetype");
+  }
+
+  // Astro 挂载点
+  #app {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  // 卡片样式
+  .cards {
+    border-radius: 6px;
+    background-color: #00000040;
+    backdrop-filter: blur(10px);
     transform: scale(1);
+    transition:
+      backdrop-filter 0.3s,
+      transform 0.3s;
+    &:hover {
+      transform: scale(1.01);
+    }
+    &:active {
+      transform: scale(0.98);
+    }
   }
-}
 
-@keyframes fade-blur-main-in {
-  from {
-    transform: scale(1.2);
+  // 文字超出
+  .text-hidden {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
-  to {
-    transform: scale(1);
+
+  // Transition 动画
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity 0.3s ease-in-out;
   }
-}
 
-// 隐藏元素
-@media (min-width: 910px) and (max-width: 1200px) {
-  .sm-hidden {
-    display: none;
-  }
-}
-
-// 自定义鼠标
-#cursor {
-  position: fixed;
-  width: 18px;
-  height: 18px;
-  background: #fff;
-  border-radius: 25px;
-  opacity: 0.25;
-  z-index: 10086;
-  pointer-events: none;
-  transition: 0.2s ease-in-out;
-  transition-property: background, opacity, transform;
-
-  &.hidden {
+  .fade-enter-from,
+  .fade-leave-to {
     opacity: 0;
   }
 
-  &.active {
-    opacity: 0.5;
-    transform: scale(0.5);
+  // keyframes 动画
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
-}
 
-// 滚动条样式
-::-webkit-scrollbar,
-scrollbar {
-  width: 6px;
-  height: 6px;
-  background-color: transparent;
-}
+  @keyframes fade-blur-in {
+    from {
+      filter: blur(20px) brightness(0.3);
+      transform: scale(1.6);
+    }
+    to {
+      filter: blur(0) brightness(1);
+      transform: scale(1);
+    }
+  }
 
-::-webkit-scrollbar-thumb,
-scrollbar-thumb {
-  border-radius: 10px;
-  background-color: #eeeeee;
+  @keyframes fade-blur-main-in {
+    from {
+      transform: scale(1.2);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  // 隐藏元素
+  @media (min-width: 910px) and (max-width: 1200px) {
+    .sm-hidden {
+      display: none;
+    }
+  }
+
+  // 自定义鼠标
+  #cursor {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 25px;
+    opacity: 0.25;
+    z-index: 10086;
+    pointer-events: none;
+    transition: 0.2s ease-in-out;
+    transition-property: background, opacity, transform;
+
+    &.hidden {
+      opacity: 0;
+    }
+
+    &.active {
+      opacity: 0.5;
+      transform: scale(0.5);
+    }
+  }
+
+  // 滚动条样式
+  ::-webkit-scrollbar,
+  scrollbar {
+    width: 6px;
+    height: 6px;
+    background-color: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb,
+  scrollbar-thumb {
+    border-radius: 10px;
+    background-color: #eeeeee;
+  }
+
+  // 键盘焦点可见性
+  :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.7);
+    outline-offset: 2px;
+  }
+
+  // 尊重系统"减少动态效果"设置
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

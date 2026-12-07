@@ -3,13 +3,22 @@
 ---
 
 <div id="description" class="description">
-  <img
-    id="desc-logo"
-    class="desc-logo"
-    src="/images/icon/logo.svg"
-    alt="logo"
+  <button
+    id="desc-logo-btn"
+    class="desc-logo-btn"
+    type="button"
+    aria-label="查看自我介绍"
     title="点击查看自我介绍"
-  />
+  >
+    <img
+      id="desc-logo"
+      class="desc-logo"
+      src="/images/icon/logo.svg"
+      alt="站点 Logo"
+      width="100"
+      height="100"
+    />
+  </button>
   <div id="desc-hello" class="desc-hello"></div>
   <div class="desc-text" id="desc-text"></div>
 </div>
@@ -19,23 +28,31 @@
     text-align: center;
   }
 
+  .desc-logo-btn {
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    line-height: 0;
+    cursor: pointer;
+  }
+
   .desc-logo {
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    cursor: pointer;
     transition: transform 0.3s, box-shadow 0.3s;
     object-fit: cover;
     user-select: none;
     -webkit-user-drag: none;
   }
 
-  .desc-logo:hover {
+  .desc-logo-btn:hover .desc-logo {
     transform: scale(1.1) rotate(5deg);
     box-shadow: 0 0 24px rgba(255, 255, 255, 0.15);
   }
 
-  .desc-logo:active {
+  .desc-logo-btn:active .desc-logo {
     transform: scale(0.95);
   }
 
@@ -63,8 +80,7 @@
     .desc-hello {
       font-size: 1.3rem;
     }
-  }
-</style>
+  }</style>
 
 <script>
   const hello = import.meta.env.PUBLIC_DESC_HELLO || "Hello World !";
@@ -74,14 +90,14 @@
 
   const helloEl = document.getElementById("desc-hello");
   const textEl = document.getElementById("desc-text");
-  const logoEl = document.getElementById("desc-logo");
+  const logoBtn = document.getElementById("desc-logo-btn");
 
   // 设置正面文字
   if (helloEl) helloEl.textContent = hello;
   if (textEl) textEl.textContent = text;
 
   // 点击 LOGO → 触发主面板左滑
-  logoEl?.addEventListener("click", () => {
+  logoBtn?.addEventListener("click", () => {
     window.dispatchEvent(new CustomEvent("desc-logo-click"));
   });
 </script>

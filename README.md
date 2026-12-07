@@ -26,11 +26,22 @@
 - [x] 载入动画
 - [x] 站点简介
 - [x] Hitokoto 一言
-- [x] 日期及时间
-- [x] 实时天气
-- [x] 时光进度条
-- [x] 音乐播放器
+- [x] 双栏滑动自我介绍
+- [x] 社交链接 / 站内导航
+- [x] 建站时间统计
+- [x] 随机壁纸与自定义光标
 - [x] 移动端适配
+
+### 🧩 技术栈与组件库
+
+- Astro 7（静态输出）+ React 19 交互岛
+- Tailwind CSS v4 + [shadcn/ui](https://ui.shadcn.com/)（Radix 预设，玻璃拟态主题）
+- shadcn 生成的基础组件位于 `src/components/ui`，项目自己的交互组件位于 `src/components/react`
+- 新增组件：
+
+```bash
+pnpm dlx shadcn@latest add <component>
+```
 
 ### ⚙️ 自动部署
 
@@ -48,8 +59,8 @@
 
 - **安装** [node.js](https://nodejs.org/zh-cn/) **环境**
 
-  > node > 16.16.0  
-  > npm > 8.15.0
+  > node >= 20（推荐 22 LTS）  
+  > pnpm >= 10
 
 - 然后以 **管理员权限** 运行 `cmd` 终端，并 `cd` 到 项目根目录
 - 在 `终端` 中输入：
@@ -63,6 +74,9 @@ pnpm install
 
 # 预览
 pnpm dev
+
+# 类型检查
+pnpm check
 
 # 构建
 pnpm build

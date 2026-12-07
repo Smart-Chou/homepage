@@ -13,22 +13,12 @@ const isEqual = (a, b) => {
   return a.x === b.x && a.y === b.y;
 };
 
-const getStyle = (el, attr) => {
-  try {
-    return window.getComputedStyle ? window.getComputedStyle(el)[attr] : el.currentStyle[attr];
-  } catch (e) {
-    console.error(e);
-  }
-  return false;
-};
-
 class Cursor {
   constructor() {
     this.pos = {
       curr: null,
       prev: null,
     };
-    this.pt = [];
     this.create();
     this.init();
     this.render();
@@ -48,12 +38,10 @@ class Cursor {
       document.body.append(this.cursor);
     }
 
-    var el = document.getElementsByTagName("*");
-    for (let i = 0; i < el.length; i++)
-      if (getStyle(el[i], "cursor") == "pointer") this.pt.push(el[i].outerHTML);
-
-    document.body.appendChild((this.scr = document.createElement("style")));
+    // 用自绘光标替代系统光标（原先会遍历整页元素收集 pointer 状态，纯属无用开销）
+    this.scr = document.createElement("style");
     this.scr.innerHTML = `* {cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' width='10px' height='10px'><circle cx='4' cy='4' r='4' fill='white' /></svg>") 4 4, auto !important}`;
+    document.body.appendChild(this.scr);
   }
 
   refresh() {
@@ -63,7 +51,6 @@ class Cursor {
       curr: null,
       prev: null,
     };
-    this.pt = [];
 
     this.create();
     this.init();
@@ -101,6 +88,12 @@ class Cursor {
 }
 
 export default function cursorInit() {
+  // 触屏设备或系统开启"减少动态效果"时，保留系统光标
+  const skip =
+    window.matchMedia("(pointer: coarse)").matches ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (skip) return undefined;
+
   mainCursor = new Cursor();
   return mainCursor;
 }

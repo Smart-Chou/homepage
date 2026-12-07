@@ -17,11 +17,17 @@ jobs:
       # 检出 Git 仓库
       - name: Check out git repository
         uses: actions/checkout@v4.1.1
+      # 安装 pnpm（需在 setup-node 之前，才能启用依赖缓存）
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
       # 安装 Node.js
       - name: Install Node.js
         uses: actions/setup-node@v4.0.0
         with:
-          node-version: "18.x"
+          node-version: "22.x"
+          cache: pnpm
       # 复制环境变量文件
       - name: Copy .env.example
         run: |
@@ -32,10 +38,13 @@ jobs:
           }
       # 安装项目依赖
       - name: Install Dependencies
-        run: npm install
+        run: pnpm install --frozen-lockfile
+      # 类型检查
+      - name: Type Check
+        run: pnpm check
       # 构建程序
       - name: Build Website
-        run: npm run build
+        run: pnpm build
         env:
           GITHUB_TOKEN: ${{ secrets.ACCESS_TOKEN }}
       # 上传构建产物
