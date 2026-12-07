@@ -36,7 +36,7 @@ const Toaster = ({ theme = "dark", ...props }: ToasterProps) => {
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast",
+          toast: "cn-toast w-full",
         },
       }}
       {...props}
